@@ -7,7 +7,7 @@ PERSON = dict(
     role="Mechatronics engineer · AI-native builder",
     tagline="I build real systems across mechanics, electronics and software, and I use AI agents every day to ship them.",
     intro=("Final-year BSc Mechatronics Engineering student at SDU Sønderborg (June 2027), founder of PourStock, "
-           "and working at Danfoss in compressor failure analysis. Argentine and Italian, based in Denmark."),
+           "and Turbocor compressor Failure Investigator at Danfoss. Argentine and Italian, based in Denmark."),
     github="https://github.com/gasparamiune",
     location="Sønderborg, Denmark",
 )
@@ -26,8 +26,6 @@ SKILLS = {
     "web3d":    ("three.js & interactive web", "Software"),
     "cpp":      ("C / C++ on microcontrollers", "Embedded & control"),
     "control":  ("Control (PID, LQR)", "Embedded & control"),
-    "fusion":   ("Sensor fusion & estimation", "Embedded & control"),
-    "algo":     ("Path planning & algorithms", "Embedded & control"),
     "sil":      ("Software-in-the-loop testing", "Embedded & control"),
     "simulink": ("MATLAB / Simulink", "Embedded & control"),
     "cad":      ("Parametric CAD & rendering", "Mechanical & simulation"),
@@ -35,7 +33,6 @@ SKILLS = {
     "cfd":      ("CFD", "Mechanical & simulation"),
     "pcb":      ("PCB design & bench testing", "Electronics"),
     "sysmeth":  ("Requirements, budgets & single source of truth", "Engineering method"),
-    "lead":     ("Team leadership & integration", "Engineering method"),
     "product":  ("Product & go-to-market", "Engineering method"),
 }
 
@@ -49,20 +46,20 @@ PROJECTS = [
 # ---------------------------------------------------------------- PourStock
 dict(
     slug="pourstock", title="PourStock", cat="product", year="2026", featured=True,
-    short="My startup: one operations app for restaurants, hotels and cafés, built from scratch with Claude Code.",
-    status=("Live", "live"), role="Founder", team="Solo founder, AI coding agents",
+    short="My startup: one operations app for restaurants, hotels and cafés, built from scratch with Claude Code. Live prototype.",
+    status=("Live prototype", "live"), role="Founder and developer", team="Solo founder, AI coding agents",
     links=[("Live site", "https://www.pourstock.com", "live")],
     cover="pourstock/cover.webp", hero="pourstock/floor-merge.webp",
     intro=[
-        "After 11 years working in restaurants and hotels, I built the tool I always wanted: floor plan and orders, "
+        "After almost five years working in restaurants and hotels in Italy and Denmark, I built the tool I always wanted: floor plan and orders, "
         "kitchen screens, the bar, reception and housekeeping, stock, shift planning, forecasts and reports in one app. "
-        "It is live at pourstock.com and in pilot use at a hotel in Denmark.",
-        "I used Claude to build it from scratch. My work is the product, the architecture and the rules that keep "
-        "AI-written code safe to ship to real staff on a real service night.",
+        "It runs as a live prototype at pourstock.com.",
+        "I used Claude to build it from scratch since November 2025. My work is the product, the architecture and the rules that keep "
+        "AI-written code safe to ship. Claude also parses staff commands in English or Danish, such as \"Freja syg lørdag\" (Freja sick on Saturday).",
     ],
     did=[
         "<b>AI constitution:</b> a written rulebook every coding agent must follow (tenant isolation, additive-only database changes, banned actions), with its key rules checked automatically on every change.",
-        "<b>Quality gate:</b> unit tests, end-to-end browser tests and rule checks run on Linux CI before anything reaches a customer.",
+        "<b>Quality gate:</b> unit tests, end-to-end browser tests and rule checks run on Linux CI before any change is merged.",
         "<b>24/7 support agent:</b> staff report a problem on Telegram or in the app, Claude triages and answers on the same channel, and fixable bugs go to a coding agent whose fix must pass the tests.",
         "<b>Forecast-driven planning:</b> a Python demand-forecasting service (Docker) feeds the AI shift planner and a stock agent that drafts supplier orders for a manager to approve.",
         "<b>Load tests with 10 simulated venues:</b> completed steps rose from 58 % to 96 % after the fixes they pointed to.",
@@ -93,21 +90,21 @@ dict(
 # ---------------------------------------------------------------- ARGUS
 dict(
     slug="argus", title="ARGUS lunar rover", cat="university", year="2026", featured=True,
-    short="A 20 kg lunar rover designed end to end by a team of nine students I led, with a drivable 3D test on the web.",
-    status=("Live 3D test", "live"), role="Team lead and integrator", team="Nine engineering students, SDU",
+    short="A 20 kg lunar rover I designed end to end on my own and built as a full-scale prototype, with a drivable 3D test on the web.",
+    status=("Built prototype + live 3D test", "live"), role="Designer and builder", team="Solo project, SDU · Sep 2026 – present",
     links=[("Drive it on the Moon", "https://gasparamiune.github.io/ARGus/surface-test/", "play"),
            ("Project site", "https://gasparamiune.github.io/ARGus/", "live")],
     cover="argus/01_deployed_driving.webp", hero="argus/03_at_station_APXS_down.webp",
     intro=[
         "ARGUS is the Space Systems Engineering project of SDU's fifth semester: a 20 kg rover that spends one "
-        "equatorial lunar day studying how the soil would behave under a lander's plume, so future landing pads can be built from it. I led and coordinated a team of nine engineering "
-        "students through the full design, and integrated the mechanical, thermal, power and software work.",
-        "Every number in the project lives in one synchronized, well-architected source of truth. Mass, power and thermal "
+        "equatorial lunar day studying how the soil would behave under a lander's plume, so future landing pads can be built from it. It is a solo project: "
+        "I did the mechanical, thermal, power and software design, and built the full-scale prototype in carbon-fibre-reinforced PETG.",
+        "Every number in the project lives in one source of truth. Mass, power and thermal "
         "budgets, tables, figures and the report are rebuilt from it, so a design change propagates everywhere at once. "
         "I used Claude agents to build the CAD generators, the checks and the documents under that system.",
     ],
     did=[
-        "<b>Led the team of nine</b> from requirements to a reviewed design, and ran integration across all subsystems.",
+        "<b>Solo, from requirements to hardware:</b> I took the rover from requirements to a reviewed design and built the full-scale prototype in carbon-fibre-reinforced PETG.",
         "<b>Single source of truth:</b> one Python model computes every budget; the report, tables and web pages are generated from it.",
         "<b>Revision system:</b> every design change gets a dated revision and is checked against the mass limit and margins.",
         "<b>Four-wheel rocker-differential</b> chassis, a lid-mounted solar array over a zenith radiator, stereo cameras and an APXS instrument.",
@@ -115,6 +112,7 @@ dict(
     ],
     how=[
         ("Python", "the budget model (mass, power, thermal, illumination) that every document reads from."),
+        ("Ansys Workbench, KiCad, MATLAB/Simulink", "structural checks, the electronics and the control models, on an AMD Zynq UltraScale+ target."),
         ("CadQuery + Blender scripts", "generate each part, the assembly and the renders from code."),
         ("JavaScript + three.js", "the Surface Test: real CAD meshes, a soil and slope model and live power figures."),
         ("XeLaTeX", "the report, rebuilt with numbers injected from the model."),
@@ -139,91 +137,34 @@ T_REG_HOT = (S_MAX/SIGMA)**0.25   # design hot case of the regolith""",
         ("argus/inside_upper.webp", "Upper tier: compute, radio, cameras and the APXS head."),
         ("argus/wheel_before_after.webp", "A design revision: the wheel's spoke-to-hub joint before and after."),
     ],
-    skills=["lead", "sysmeth", "cad", "python", "web3d", "agents"],
-),
-# ---------------------------------------------------------------- Micromouse
-dict(
-    slug="micromouse", title="Micromouse maze robot", cat="university", year="2025", featured=True,
-    short="An autonomous maze-solving robot on an STM32H743. I wrote the firmware by hand in C/C++.",
-    status=("Firmware + interactive demo", "built"), role="Firmware author", team="Semester project 3, team of seven",
-    links=[("Play the floodfill demo", "../play/micromouse.html", "play")],
-    cover="micromouse/m_060.webp", hero="micromouse/m_058.webp",
-    intro=[
-        "Micromouse is the classic robotics contest: a small robot must explore an unknown 16 × 16 maze, find the centre "
-        "and then race there on the shortest path. Our team designed the mechanics, sensors and PCB; I wrote the firmware.",
-        "The robot runs on an STM32H743 (480 MHz Cortex-M7) with N20 motors and magnetic encoders, two custom infrared "
-        "side sensors and three ultrasonic sensors. The code is about 650 lines of my own C/C++ on the STM32 HAL.",
-    ],
-    did=[
-        "<b>Classic floodfill solver:</b> every cell holds its step distance to the goal; one recomputation updates the whole map when a new wall is seen.",
-        "<b>Dual PID control</b> of speed and heading, on top of a motion core with acceleration profiles.",
-        "<b>Sensor fusion</b> of infrared and ultrasonic readings to detect walls reliably.",
-        "<b>Speed run</b> with smooth diagonal-cut 90° turns and smooth 180° U-turns instead of stop-turn-go.",
-    ],
-    how=[
-        ("C/C++ (STM32 HAL)", "motor control, encoders, PID loops and the maze logic, all on the microcontroller."),
-        ("Breadth-first floodfill", "a queue-based distance map, which is optimal in cell steps and runs well under 1 ms."),
-    ],
-    code=("cpp", "Flood(): my floodfill implementation", """void Flood() {
-  std::queue<pii> q;
-  for (int i = 0; i < MAZE_SIZE; i++)
-    for (int j = 0; j < MAZE_SIZE; j++) dist[i][j] = 65535;
-
-  int goals[4][2] = {{7,7},{7,8},{8,7},{8,8}};
-  for (int i = 0; i < 4; i++) {
-    int x = goals[i][0], y = goals[i][1];
-    dist[x][y] = 0;
-    q.push({x, y});
-  }
-
-  while (!q.empty()) {
-    auto [x, y] = q.front(); q.pop();
-    for (int d = 0; d < 4; d++) {
-      int nx = x + dx[d], ny = y + dy[d];
-      if (nx < 0 || nx >= MAZE_SIZE || ny < 0 || ny >= MAZE_SIZE) continue;
-      if (wall[x][y][d] == 1) continue;          // known wall
-      if (dist[nx][ny] > dist[x][y] + 1) {
-        dist[nx][ny] = dist[x][y] + 1;
-        q.push({nx, ny});
-      }
-    }
-  }
-}""", "The mouse always moves to the open neighbour with the lowest distance, preferring straight, then sides, then back."),
-    play=("../play/micromouse.html", "Watch this algorithm explore a random maze, step by step, in your browser."),
-    gallery=[
-        ("micromouse/m_060.webp", "Team CAD of the robot body and sensor mounts."),
-        ("micromouse/m_058.webp", "Chassis and drive layout."),
-        ("micromouse/m_004.webp", "Gear train between the N20 motors and the wheels."),
-        ("micromouse/m_027.webp", "Team PCB layout around the STM32."),
-        ("micromouse/m_024.webp", "Bench testing the infrared sensor circuit."),
-        ("micromouse/m_048.webp", "Maze simulation used to test the solver before hardware."),
-    ],
-    skills=["cpp", "algo", "control", "fusion"],
+    skills=["sysmeth", "cad", "fea", "pcb", "python", "web3d", "agents"],
 ),
 # ---------------------------------------------------------------- Hedge agents
 dict(
     slug="hedge-agents", title="Hedge agents", cat="product", year="2026", featured=True,
-    short="Always-on trading agents in Python: ten agents score stocks and crypto, and only broad agreement raises a signal.",
-    status=("Private code", "private"), role="Builder", team="Personal project",
+    short="Always-on trading agents in Python: eight agents score stocks and crypto, and only broad agreement raises a signal. Paper trading on IBKR.",
+    status=("Paper trading · private code", "private"), role="Builder", team="Personal project · Nov 2025 – present",
     links=[],
     cover=None, hero=None,
     intro=[
-        "A personal research system that watches markets on a schedule: a deep cycle once a day and an intraday cycle "
-        "every 30 minutes on weekdays, both running on Linux in the cloud. Each agent looks at one angle "
+        "A personal trading system that watches markets on a schedule: a deep cycle once a day and an intraday cycle "
+        "every 30 minutes on weekdays. It trades an Interactive Brokers (IBKR) paper-trading account, not real money. Eight scoring agents each look at one angle "
         "(fundamentals, valuation, catalysts, institutional flow, moat, macro) and returns a normalised score.",
         "The idea is that no single signal is enough. A weighted engine merges the scores, and the top conviction tier "
-        "needs several agents to agree plus a fresh written thesis from an LLM. Everything sits behind a safety layer.",
+        "needs several agents to agree plus a fresh written thesis from an LLM. A central orchestrator runs the cycle, and everything sits behind a risk gate.",
     ],
     did=[
-        "<b>Ten agent modules</b> feeding one scoring engine; only two of them call an LLM.",
+        "<b>Eight scoring agents</b> and a central orchestrator feeding one scoring engine.",
         "<b>Conviction tiers</b> (HIGH, MEDIUM, LOW, Watch) with explicit rules, so every decision can be traced.",
-        "<b>Safety layer:</b> kill switch, maximum actions per day, heartbeat and a token-protected halt endpoint.",
+        "<b>Risk gate:</b> kill switch, maximum actions per day, heartbeat and a protected halt endpoint.",
         "<b>One LLM router</b> with budget caps and retry, so model costs and outages cannot run away.",
-        "<b>Telegram alerts</b> and scheduled runs on GitHub Actions; the code stays private.",
+        "<b>Paper trading on IBKR</b> with Telegram alerts; the code stays private.",
     ],
     how=[
-        ("Python", "agents, scoring engine, portfolio planner and the risk layer."),
-        ("GitHub Actions (Linux cron)", "runs the daily and 30-minute cycles without a laptop."),
+        ("Python + FastAPI", "agents, orchestrator, scoring engine, portfolio planner and the risk gate."),
+        ("PostgreSQL + Redis", "positions, scores and the state shared between agents."),
+        ("APScheduler", "runs the daily and 30-minute cycles."),
+        ("Interactive Brokers API", "orders on a paper-trading account."),
         ("LLM router", "one choke point for every model call, with budget caps."),
     ],
     diagram="hedge",
@@ -246,7 +187,7 @@ dict(
             return tier
     return Tier.WATCH""", "Graceful degradation: if the LLM is down, lower tiers still work, but the top tier is withheld."),
     gallery=[],
-    skills=["python", "agents", "llmapi", "cicd", "sysmeth"],
+    skills=["python", "agents", "llmapi", "sql", "sysmeth"],
 ),
 # ---------------------------------------------------------------- ARGOS-H1
 dict(
@@ -287,45 +228,6 @@ dict(
         ("engine/landing_scatter.webp", "Landing Monte Carlo: touchdown speed and tilt over 500 dispersed runs."),
     ],
     skills=["cpp", "sil", "control", "cad", "fea", "cfd", "sysmeth", "agents"],
-),
-# ---------------------------------------------------------------- Waterjet
-dict(
-    slug="waterjet", title="P1-J electric waterjet", cat="engineering", year="2026",
-    short="An inboard electric waterjet for a 2.3 m jet boat: sizing, parametric CAD, FEA and a 3D viewer. Designed, not yet built.",
-    status=("Design in review", "sim"), role="Designer", team="Personal project for a private client",
-    links=[("Live project site + 3D viewer", "https://gasparamiune.github.io/p1-propulsion/", "live"),
-           ("Source", "https://github.com/gasparamiune/p1-propulsion", "code")],
-    cover="waterjet/vista_perspectiva.webp", hero="waterjet/corte_lateral.webp",
-    intro=[
-        "A boat owner wanted an electric waterjet for his small jet boat. I redesigned his sketch so it can actually work: "
-        "a flush intake fully ahead of the impeller, a stainless impeller driven directly by a water-cooled motor, a "
-        "steerable nozzle and a mandatory reverse bucket, all under 50 V.",
-        "The whole engineering package (calculations, parametric CAD, drawings, bill of materials, FEA and test plan) "
-        "regenerates from one input file. The site is in Spanish and says honestly what the model shows and what only a water test can decide.",
-    ],
-    did=[
-        "<b>Sizing model</b> for thrust against hull resistance, cavitation and battery endurance.",
-        "<b>Parametric CAD</b> with automatic interference checks, drawings and a bill of materials.",
-        "<b>FEA</b> of the intake, steering and reverse parts, with the weak point stated openly.",
-        "<b>Honest recommendation:</b> the model shows the hull, not the propulsion, is the main risk, and that buying an off-the-shelf pump is cheaper.",
-    ],
-    how=[
-        ("Python", "sizing, comparison of architectures (Monte Carlo), BOM and the site build."),
-        ("CadQuery + Blender", "parametric parts, interference checks and renders."),
-        ("JavaScript", "the 3D viewer on the project site: assembled, exploded and part by part."),
-    ],
-    embed=("https://gasparamiune.github.io/p1-propulsion/", "The live project site (Spanish), with the 3D viewer."),
-    gallery=[
-        ("waterjet/vista_perspectiva.webp", "Drive train in the hull: battery, motor, pump and nozzle."),
-        ("waterjet/vista_lateral_marcha.webp", "Side view, nozzle straight, bucket up."),
-        ("waterjet/vista_lateral_reversa.webp", "Reverse: bucket down."),
-        ("waterjet/corte_lateral.png".replace(".png", ".webp"), "Centre-line section of the boat with the intake ahead of the impeller."),
-        ("waterjet/fea_intake.webp", "FEA of the intake under load."),
-        ("waterjet/fea_reverse.webp", "FEA of the reverse bucket."),
-        ("waterjet/thrust_drag.webp", "Thrust against resistance: where the boat can and cannot plane."),
-        ("waterjet/power_cavitation.webp", "Power and cavitation margin of the impeller."),
-    ],
-    skills=["cad", "fea", "python", "sysmeth", "web3d"],
 ),
 # ---------------------------------------------------------------- Quantum book
 dict(
@@ -385,8 +287,8 @@ dict(
 # ---------------------------------------------------------------- COOL-BENCH
 dict(
     slug="cool-bench", title="COOL-BENCH", cat="university", year="2026",
-    short="A physical test and validation bench for refrigeration controller applications, with Danfoss as company partner.",
-    status=("In progress", "wip"), role="Team member", team="Experts in Teams, eleven students, SDU with Danfoss",
+    short="A temperature and pressure bench simulator for Danfoss cooling-system controllers. I designed all the electronics and the protection system.",
+    status=("In progress", "wip"), role="Electronics and protection system", team="Experts in Teams, eleven students, SDU with Danfoss",
     links=[],
     cover=None, hero=None,
     intro=[
@@ -396,7 +298,8 @@ dict(
         "stepper-driven pointer shows the valve position. A validation tool guides an operator through test scenarios and saves traceable results.",
     ],
     did=[
-        "Working in a team of eleven from many disciplines and countries, with a company partner.",
+        "<b>My share:</b> I designed all the electronics of the bench and its protection system.",
+        "We worked as a team of eleven from many disciplines and countries, with Danfoss as company partner.",
         "Deliverables: an integrated demonstrator, calibrated interfaces, controller and validation software, and test evidence.",
     ],
     how=[("Embedded controller + validation software", "scenario-based acceptance tests with saved, traceable results.")],
@@ -406,7 +309,7 @@ dict(
 ),
 # ---------------------------------------------------------------- IFEM
 dict(
-    slug="robotic-arm-fea", title="Robotic arm link FEA", cat="university", year="2026",
+    slug="robotic-arm-fea", title="Robotic arm link FEA", cat="university", year="",
     short="Finite element analysis of a self-designed robotic arm link under a 100 N bending load, with a mesh convergence study.",
     status=("Individual report", "built"), role="Author", team="Introduction to FEM, individual",
     links=[],
@@ -434,38 +337,6 @@ dict(
         ("ifem/fea_045.webp", "Stress probes compared across the three meshes."),
     ],
     skills=["fea", "cad", "python"],
-),
-# ---------------------------------------------------------------- AquaGate
-dict(
-    slug="aquagate", title="AquaGate underwater vehicle", cat="university", year="2026",
-    short="A tethered underwater vehicle with three thrusters and an axial jet: modelling, sensor fusion and LQR control.",
-    status=("Built prototype", "built"), role="Team member", team="Semester project 4, team of seven",
-    links=[],
-    cover="aquagate/jet_photo.webp", hero="aquagate/r_006.webp",
-    intro=[
-        "AquaGate is a submersible that has to hold its attitude and depth on its own. Three vertical thrusters control "
-        "roll, pitch and depth, and an axial jet impeller drives it forward.",
-        "The team modelled the 6-degree-of-freedom dynamics in water, fused IMU data for attitude, designed LQR gains and "
-        "auto-generated the controller from Simulink onto a dual-core STM32H755.",
-    ],
-    did=[
-        "Thruster allocation that maps roll, pitch and depth commands to three thrusters.",
-        "LQR gain synthesis, tuned over several iterations of closed-loop responses.",
-        "Impeller design checked with CFD for pressure and velocity.",
-    ],
-    how=[("MATLAB / Simulink", "dynamics model, LQR design and auto-generated embedded code."),
-         ("STM32H755 + BNO055 IMU", "on-board control and attitude estimation."),
-         ("CFD", "pressure and velocity around the jet impeller.")],
-    gallery=[
-        ("aquagate/jet_photo.webp", "The built axial jet unit."),
-        ("aquagate/r_006.webp", "Impeller render."),
-        ("aquagate/cfd_pressure.webp", "CFD: static pressure on the impeller."),
-        ("aquagate/cfd_velocity.webp", "CFD: velocity field."),
-        ("aquagate/frame_iso.webp", "Vehicle frame CAD."),
-        ("aquagate/jet_drawing.webp", "Jet unit drawing and section."),
-        ("aquagate/r_014.webp", "LQR closed-loop responses for roll, pitch, heave and surge."),
-    ],
-    skills=["control", "simulink", "fusion", "cfd", "cad"],
 ),
 # ---------------------------------------------------------------- Drone
 dict(
@@ -561,26 +432,22 @@ dict(
 # ====================================================================== REV 2 presentation data
 # Short names for the skills matrix header.
 SHORT = {
-    "pourstock": "PourStock", "argus": "ARGUS rover", "micromouse": "Micromouse", "hedge-agents": "Hedge agents",
-    "argos-h1": "ARGOS-H1 engine", "waterjet": "P1-J waterjet", "quantum-book": "Quantum Book",
-    "ai-bubble": "AI Bubble monitor", "cool-bench": "COOL-BENCH", "robotic-arm-fea": "Arm link FEA",
-    "aquagate": "AquaGate", "flood-drone": "Flood drone", "robot-dog": "Robot dog", "interstellar-game": "Interstellar game",
+    "pourstock": "PourStock", "argus": "ARGUS rover", "hedge-agents": "Hedge agents",
+    "argos-h1": "ARGOS-H1 engine", "quantum-book": "Quantum Book",
+    "ai-bubble": "AI Bubble monitor", "cool-bench": "COOL-BENCH", "robotic-arm-fea": "Arm link FEA", "flood-drone": "Flood drone", "robot-dog": "Robot dog", "interstellar-game": "Interstellar game",
 }
 
 # Featured plates on the home page: media, caption and three key facts (all taken from the project text above).
 FEATURE = {
     "pourstock": {"media": ("video", "pourstock/floor-merge.mp4", "pourstock/floor-merge.webp"),
                   "cap": "Floor plan: merging tables during live service. Screen recording.",
-                  "keys": ["Live at pourstock.com", "AI constitution and a quality gate on every change", "24/7 Claude support agent for staff"]},
+                  "keys": ["Live prototype at pourstock.com", "AI constitution and a quality gate on every change", "24/7 Claude support agent for staff"]},
     "argus": {"media": ("img", "argus/06_exploded_view.webp"),
               "cap": "Exploded view of the assembly. CAD render.",
-              "keys": ["I led the team of nine and ran integration", "One Python model computes every budget", "A drivable 3D test in the browser"]},
-    "micromouse": {"media": ("maze",),
-                   "cap": "Running now: my floodfill algorithm solving a random maze.",
-                   "keys": ["Firmware written by hand in C/C++", "Floodfill solver with dual PID control", "STM32H743 microcontroller"]},
+              "keys": ["Solo project, built as a full-scale prototype", "One Python model computes every budget", "A drivable 3D test in the browser"]},
     "hedge-agents": {"media": ("diagram",),
                      "cap": "System map: data, agents, scoring and the safety layer.",
-                     "keys": ["Ten agent modules, one scoring engine", "Kill switch, daily action limit, heartbeat", "One LLM router with budget caps"]},
+                     "keys": ["Eight scoring agents on an IBKR paper account", "Kill switch, daily action limit, heartbeat", "One LLM router with budget caps"]},
     "argos-h1": {"media": ("img", "engine/plume_render.webp", "fit"),
                  "cap": "Artistic render built from the CFD fields. Appearance only.",
                  "keys": ["C++ controller for a Teensy 4.1", "Software-in-the-loop test on every release", "3D FEA, plume CFD and landing Monte Carlo"]},
@@ -592,7 +459,6 @@ HERO_SLIDES = [
     ("pourstock/floor-merge.webp", "pourstock", "PourStock, the floor plan during service. Screenshot.", "top"),
     ("engine/plume_render.webp", "argos-h1", "ARGOS-H1 engine plume. Artistic render from the CFD fields, appearance only.", "fit"),
     ("drone/d_000.webp", "flood-drone", "Flood surveillance drone, assembled. Photo.", ""),
-    ("aquagate/jet_photo.webp", "aquagate", "AquaGate, the built axial jet unit. Photo.", ""),
 ]
 
 # How the big figure at the top of each project page is shown.
@@ -601,15 +467,12 @@ HERO_SLIDES = [
 PAGE_HERO = {
     "pourstock": ("top", "pourstock/floor-merge.webp"),
     "argus": ("cover", "argus/03_at_station_APXS_down.webp"),
-    "micromouse": ("maze",),
     "hedge-agents": ("diagram",),
     "argos-h1": ("fit", "engine/plume_render.webp"),
-    "waterjet": ("sheet", "waterjet/corte_lateral.webp"),
     "quantum-book": ("top", "quantum/home.webp"),
     "ai-bubble": ("top", "aibubble/home.webp"),
     "cool-bench": ("diagram",),
     "robotic-arm-fea": ("cover", "ifem/fea_016.webp"),
-    "aquagate": ("cover", "aquagate/jet_photo.webp"),
     "flood-drone": ("cover", "drone/d_000.webp"),
     "robot-dog": ("pair", "robotdog/g_090.webp", "robotdog/g_001.webp"),
     "interstellar-game": ("diagram",),
@@ -617,15 +480,12 @@ PAGE_HERO = {
 PAGE_HERO_CAP = {
     "pourstock": "The floor plan during service. Screenshot of the live product.",
     "argus": "At a science station with the APXS instrument lowered. CAD render.",
-    "micromouse": "Running now: the floodfill algorithm from my firmware solving a random maze.",
     "hedge-agents": "System map: data, agents, scoring and the safety layer.",
     "argos-h1": "Artistic render built from the CFD fields. Appearance only, not a measurement.",
-    "waterjet": "Centreline section through the CAD: intake, impeller, nozzle and reverse bucket.",
     "quantum-book": "Home of the book. Screenshot.",
     "ai-bubble": "The dashboard. Screenshot.",
     "cool-bench": "System map of the bench.",
     "robotic-arm-fea": "Mesh around the mounting bore. Ansys.",
-    "aquagate": "The built axial jet unit. Photo.",
     "flood-drone": "The assembled drone. Photo.",
     "robot-dog": "Left: the finished prototype. Right: the design render.",
     "interstellar-game": "From webcam frame to game input.",
@@ -634,17 +494,17 @@ PAGE_HERO_CAP = {
 PLAYS = [
     ("https://gasparamiune.github.io/ARGus/surface-test/", ("img", "argus/04_leg_closeup.webp"), "Game · 3D",
      "Drive ARGUS on the Moon", "The real rover CAD in three.js: drive it, switch design revisions, open every part."),
-    ("play/micromouse.html", ("maze",), "Simulation",
-     "Micromouse floodfill", "My maze-solving algorithm exploring a random maze, step by step."),
     ("https://gasparamiune.github.io/quantum-physics-book/", ("img", "quantum/home.webp"), "Interactive book",
      "Beat the quantum bosses", "Simulations, hint ladders and four final bosses for the exam."),
+    ("https://gasparamiune.github.io/ai-buble/", ("img", "aibubble/home.webp"), "Dashboard",
+     "Check the AI boom", "Eight triggers that would pop the AI investment boom, refreshed after every US market close."),
 ]
 
 TIMELINE = [
-    ("Now", "Compressor failure analysis, Danfoss", "Disassembling compressors and tracing mechanical, electrical and electronic faults."),
-    ("Now", "Founder, PourStock", "Operations software for restaurants and hotels, live at pourstock.com."),
+    ("Now", "Turbocor compressor Failure Investigator, Danfoss", "Since Nov 2026. Oil-free magnetic-bearing compressors returned after a failure: diagnosis of six boards, full teardown and a root-cause report with photos for the customer."),
+    ("Now", "Founder, PourStock", "Operations software for restaurants and hotels. Live prototype at pourstock.com."),
     ("2027", "BSc Mechatronics Engineering, SDU Sønderborg", "Final year. Graduating June 2027."),
-    ("11 yrs", "Restaurants and hotels", "Eleven years on the floor. It is where PourStock comes from."),
+    ("2021–26", "Restaurants and hotels, Italy and Denmark", "Manager, waiter and head waiter, Nov 2021 – Jul 2026. It is where PourStock comes from."),
     ("2017", "Programming Technician (Java)", "Technical secondary school diploma, Argentina."),
 ]
 # CEFR level on a six-step scale (A1 = 1 ... C2 / native = 6)

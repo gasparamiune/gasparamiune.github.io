@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static portfolio from content.py: index.html, projects/<slug>.html and play/micromouse.html.
+"""Builds the static portfolio from content.py: index.html, projects/<slug>.html and 404.html.
 Run from anywhere:  python3 _src/build.py"""
 import html, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
@@ -9,7 +9,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 E = html.escape
-REV = "2026-11"
+REV = "2026-12"
 N = len(PROJECTS)
 SHEETS = N + 1                      # home + one sheet per project
 NO = {p["slug"]: i + 1 for i, p in enumerate(PROJECTS)}
@@ -81,7 +81,7 @@ def diagram(kind):
         s = DEFS + '<text class="lbl" x="20" y="22">EXTERNAL DATA</text>'
         for i, t in enumerate(["Prices", "SEC filings", "Patents", "News", "Macro feeds"]):
             s += box(20 + i*150, 32, 136, 40, t)
-        s += '<text class="lbl" x="20" y="108">SCORING AGENTS · DAILY DEEP CYCLE</text>'
+        s += '<text class="lbl" x="20" y="108">8 SCORING AGENTS · CENTRAL ORCHESTRATOR · DAILY DEEP CYCLE</text>'
         ag = ["AI capex", "Catalysts", "Fundamentals", "Inst. flow", "LLM thesis", "Moat", "Quantum", "Valuation"]
         for i, t in enumerate(ag):
             s += (cbox(20 + i*92, 118, 84, 40, t, col=V, fs=12) if t == "LLM thesis" else box(20 + i*92, 118, 84, 40, t, fs=12))
@@ -94,10 +94,10 @@ def diagram(kind):
         s += arrow(380, 260, 380, 288)
         s += box(240, 370, 280, 50, "Planner + exits", "BUY · TRIM · CLOSE · hold")
         s += arrow(380, 340, 380, 368)
-        s += cbox(600, 290, 330, 50, "Safety layer", "kill switch · daily limit · heartbeat · halt", col=G)
+        s += cbox(600, 290, 330, 50, "Risk gate", "kill switch · daily limit · heartbeat · halt", col=G)
         s += cbox(600, 370, 330, 50, "LLM router", "budget caps + retry, one choke point", col=V)
         s += arrow(522, 395, 598, 320) + arrow(380, 420, 380, 452)
-        s += box(240, 454, 280, 40, "Telegram alerts + dashboard")
+        s += box(240, 454, 280, 40, "IBKR paper account + Telegram alerts")
         return f'<svg viewBox="0 0 950 510" role="img" aria-label="Hedge agents architecture">{s}</svg>'
     if kind == "pourstock":
         s = DEFS
@@ -160,7 +160,6 @@ def link_btn(label, url, kind, cls="", depth=1):
     return f'<a class="btn {c} {cls}" href="{E(url)}"{ext(url)}>{ICON.get(kind,"")}{E(label)}</a>'
 
 SCREENS = {"quantum/home.webp", "aibubble/home.webp", "pourstock/cover.webp"}
-MAZE = '<canvas data-mini aria-label="Floodfill maze simulation, running live"></canvas>'
 
 def thumb(p, up):
     if p.get("cover"):
@@ -173,7 +172,7 @@ def build_index():
     counts = {k: sum(k in p["skills"] for p in PROJECTS) for k in SKILLS}
     n_open = sum(any(l[2] in ("live", "play") for l in p["links"]) for p in PROJECTS)
     out = [head("Gaspar Amiune · Mechatronics engineer and AI-native builder",
-                "Portfolio of Gaspar Amiune: PourStock, the ARGUS lunar rover, a rocket engine and a waterjet design, robots, drones and AI agents. Real renders, simulations and things you can try.", 0), top(0)]
+                "Portfolio of Gaspar Amiune: PourStock, the ARGUS lunar rover, a rocket engine design, robots, drones and AI agents. Real renders, simulations and things you can try.", 0), top(0)]
     # hero
     slides = "".join(img(f, cap, "", cls=("on " if i == 0 else "") + fit, lazy=i > 0,
                          extra=f' data-cap="{E(cap)}" data-href="projects/{slug}.html"')
@@ -188,7 +187,7 @@ def build_index():
 <figure class="fig plate"><a class="media" href="projects/{HERO_SLIDES[0][1]}.html">{slides}</a>
 <figcaption><b>FIG. 01</b><span class="pc">{E(HERO_SLIDES[0][2])}</span><span class="ticks" aria-hidden="true">{ticks}</span></figcaption></figure></div>
 <div class="tb"><div><small>Role</small><span>{E(PERSON['role'])}</span></div>
-<div><small>Now</small><span>Compressor failure analysis at Danfoss · Founder of PourStock</span></div>
+<div><small>Now</small><span>Turbocor compressor Failure Investigator at Danfoss · Founder of PourStock</span></div>
 <div><small>Degree</small><span>BSc Mechatronics Engineering, SDU Sønderborg · June 2027</span></div>
 <div><small>On this site</small><span>{N} projects · {n_open} you can open and try</span></div></div>
 </div></section>""")
@@ -208,8 +207,6 @@ def build_index():
                          f'<source src="assets/video/{m[1]}" type="video/mp4"></video>')
             elif m[0] == "img":
                 media = img(m[1], f["cap"], "", cls=m[2] if len(m) > 2 else "")
-            elif m[0] == "maze":
-                media = MAZE
             else:
                 media = f'<div class="art full">{diagram(p["diagram"])}</div>'
             keys = "".join(f"<li>{E(k)}</li>" for k in f["keys"])
@@ -218,7 +215,7 @@ def build_index():
             if first: acts += link_btn(first[0], first[1], first[2], depth=0)
             feats.append(f"""<article class="feat rv{' flip' if len(feats) % 2 else ''}" {data}>
 <figure class="fig"><a class="media" href="{href}" aria-label="{E(p['title'])}">{media}</a><figcaption><b>FIG. {fno:02d}</b><span>{E(f['cap'])}</span></figcaption></figure>
-<div><div class="row"><span class="ann"><b>{no}</b> · {p['year']} · {E(CATS[p['cat']])}</span>{status(p)}</div>
+<div><div class="row"><span class="ann"><b>{no}</b>{' · ' + p['year'] if p['year'] else ''} · {E(CATS[p['cat']])}</span>{status(p)}</div>
 <h3><a href="{href}">{E(p['title'])}</a></h3><p>{E(p['short'])}</p><ul class="keys">{keys}</ul><div class="tags">{tags}</div>
 <div class="row">{acts}</div></div></article>""")
         else:
@@ -235,7 +232,7 @@ def build_index():
     # play band
     pl = []
     for url, m, tag, title, text in PLAYS:
-        media = MAZE if m[0] == "maze" else img(m[1], "", "")
+        media = img(m[1], "", "")
         where = "Opens in a new tab ↗" if url.startswith("http") else "On this site"
         pl.append(f"""<a class="playc rv" href="{E(url)}"{ext(url)}><figure class="fig"><div class="media">{media}<span class="go">{ICON['arrow']}</span></div>
 <figcaption><b>{E(tag)}</b><span>{E(where)}</span></figcaption></figure><h3>{E(title)}</h3><p>{E(text)}</p></a>""")
@@ -263,7 +260,7 @@ def build_index():
 <p>I use Claude every day to build. What I care about most is the system around the code: clear requirements, one source of truth for every number, automatic checks, and honest labels on what is simulated and what is real.</p>
 <div class="row" style="margin-top:24px"><a class="btn solid" href="{PERSON['github']}" target="_blank" rel="noopener">{ICON['code']}GitHub</a><a class="btn" href="https://www.pourstock.com" target="_blank" rel="noopener">{ICON['live']}pourstock.com</a></div></div>
 <div class="rv"><table class="tl"><tbody>{tl}</tbody></table><div class="langs" aria-label="Languages">{lg}</div></div></div></div></section></main>""")
-    out.append(foot(0, ("maze.js", "site.js")))
+    out.append(foot(0))
     return "\n".join(out)
 
 # ---------------------------------------------------------------- project page
@@ -273,23 +270,15 @@ def build_project(i):
     links = "".join(link_btn(*l) for l in p["links"])
     if not links:
         links = '<span class="ann">No public link: the code is private or the work is a report. The figures below are from the project itself.</span>'
-    hm = PAGE_HERO[slug]; cap = PAGE_HERO_CAP[slug]; needs_maze = bool(p.get("play")) or hm[0] == "maze"
+    hm = PAGE_HERO[slug]; cap = PAGE_HERO_CAP[slug]
     if hm[0] == "diagram":
         hero = f'<div class="diagram">{diagram(p["diagram"])}</div>'
-    elif hm[0] == "maze":
-        hero = f'<a class="media" href="{p["play"][0]}" aria-label="Open the interactive demo">{MAZE}</a>'
     elif hm[0] == "pair":
         hero = f'<div class="media pair">{img(hm[1], p["title"] + ", photo", up, lazy=False)}{img(hm[2], p["title"] + ", render", up, lazy=False)}</div>'
     else:
         hero = f'<div class="media {hm[0]}">{img(hm[1], cap, up, lazy=False)}</div>'
     secs = []          # (id, title, html)
     secs.append(("project", "The project", '<div class="prose">' + "".join(f"<p>{E(t)}</p>" for t in p["intro"]) + "</div>"))
-    if p.get("play") and hm[0] != "maze":
-        u, c = p["play"]
-        secs.append(("try", "Try it", f'<a href="{u}"><figure class="fig"><div class="media" style="aspect-ratio:16/9">{MAZE}</div><figcaption><b>LIVE</b><span>{E(c)}</span></figcaption></figure></a>'))
-    elif p.get("play"):
-        u, c = p["play"]
-        secs.append(("try", "Try it", f'<div class="prose"><p>{E(c)} You control the speed, step through it one move at a time, and can reveal the walls the mouse has not seen yet.</p></div><div class="row"><a class="btn hot" href="{u}">{ICON["play"]}Open the interactive demo</a></div>'))
     secs.append(("did", "What I did", '<ul class="did">' + "".join(f"<li><span>{d}</span></li>" for d in p["did"]) + "</ul>"))
     if p.get("diagram") and hm[0] != "diagram":
         secs.append(("map", "How it fits together", f'<figure class="fig"><div class="diagram">{diagram(p["diagram"])}</div><figcaption><b>MAP</b><span>Accent = core, blue = data, violet = AI, green = checks.</span></figcaption></figure>'))
@@ -322,9 +311,9 @@ def build_project(i):
     prv, nxt = PROJECTS[i-1], PROJECTS[(i+1) % N]
     long = " class=\"long\"" if len(p["title"]) > 16 else ""
     page = f"""<main><div class="wrap"><section class="ph">
-<div class="hero-meta"><a class="ann" href="../index.html#work">← Index</a><span class="ann"><b>{no}</b> · {E(CATS[p['cat']])} · {p['year']}</span><span class="ann">Sheet {NO[slug]+1:02d} / {SHEETS}</span></div>
+<div class="hero-meta"><a class="ann" href="../index.html#work">← Index</a><span class="ann"><b>{no}</b> · {E(CATS[p['cat']])}{' · ' + p['year'] if p['year'] else ''}</span><span class="ann">Sheet {NO[slug]+1:02d} / {SHEETS}</span></div>
 <h1{long}>{E(p['title'])}</h1><p class="one">{E(p['short'])}</p>
-<div class="tb"><div><small>Year</small><span>{p['year']}</span></div><div><small>Role</small><span>{E(p['role'])}</span></div>
+<div class="tb">{'<div><small>Year</small><span>' + p['year'] + '</span></div>' if p['year'] else ''}<div><small>Role</small><span>{E(p['role'])}</span></div>
 <div><small>Team</small><span>{E(p['team'])}</span></div><div><small>Status</small>{status(p)}</div></div>
 <div class="row acts">{links}</div></section>
 <figure class="fig pfig">{hero}<figcaption><b>FIG. 00</b><span>{E(cap)}</span></figcaption></figure>
@@ -333,64 +322,9 @@ def build_project(i):
 <nav class="pnav" aria-label="More projects"><a href="{prv['slug']}.html"><span class="ann">← Previous · GA-{NO[prv['slug']]:02d}</span><b>{E(prv['title'])}</b></a>
 <a href="{nxt['slug']}.html"><span class="ann">Next · GA-{NO[nxt['slug']]:02d} →</span><b>{E(nxt['title'])}</b></a></nav></div></main>"""
     return (head(f"{p['title']} · Gaspar Amiune", p["short"], 1) + top(1) + page
-            + foot(1, ("maze.js", "site.js") if needs_maze else ("site.js",)))
+            + foot(1))
 
-# ---------------------------------------------------------------- play page
-FLOOD_SNIPPET = """void Flood() {
-  std::queue<pii> q;
-  // every cell starts "infinitely" far
-  ...
-  // the 4 centre cells are distance 0
-  for (goal : goals) { dist = 0; q.push(goal); }
-  while (!q.empty()) {
-    auto [x, y] = q.front(); q.pop();
-    for (int d = 0; d < 4; d++) {
-      if (wall[x][y][d] == 1) continue; // known wall
-      if (dist[nx][ny] > dist[x][y] + 1) {
-        dist[nx][ny] = dist[x][y] + 1;
-        q.push({nx, ny});
-      }
-    }
-  }
-}"""
-
-def build_play():
-    return head("Micromouse floodfill, live · Gaspar Amiune",
-                "Watch the floodfill algorithm from my Micromouse firmware explore a random 16x16 maze, then race the shortest path.", 1) + top(1) + f"""<main><div class="wrap"><section class="ph">
-<div class="hero-meta"><a class="ann" href="../projects/micromouse.html">← Micromouse maze robot</a><span class="ann"><b>GA-{NO['micromouse']:02d}</b> · Interactive</span><span class="ann">Runs in your browser</span></div>
-<h1 class="long">Floodfill, live</h1>
-<p class="one">The mouse starts in the bottom-left corner and knows nothing about the maze. In each new cell it senses the walls, re-runs <span class="mono">Flood()</span> on what it knows and steps to the lowest-numbered open neighbour.</p></section>
-<div class="simlay"><figure class="fig board"><canvas id="cv" aria-label="Maze simulation"></canvas>
-<div class="ctrl"><button class="btn hot" id="play">▶ Run</button><button class="btn" id="stepb">Step</button><button class="btn" id="newb">New maze</button>
-<label><input type="checkbox" id="reveal"> Hidden walls</label><label><input type="checkbox" id="nums" checked> Distances</label>
-<label>Speed <input type="range" id="speed" min="1" max="60" value="18"></label></div>
-<div class="tb" style="margin:0;border-width:1px 0 0;grid-template-columns:repeat(3,1fr)"><div><small>Phase</small><span id="phase">Exploring</span></div><div><small>Exploration steps</small><span id="steps">0</span></div><div><small>Speed-run cells</small><span id="run">–</span></div></div></figure>
-<aside><div class="rail" style="position:static"><div><h4>What you see</h4><ul class="legend">
-<li><i style="background:var(--ink)"></i>Walls the mouse has sensed</li>
-<li><i style="background:var(--ink-3);height:2px"></i>Hidden walls (tick the box)</li>
-<li><i style="background:var(--blue)"></i>Path explored so far</li>
-<li><i style="background:var(--accent)"></i>Final speed-run path</li>
-<li><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--ink) 24%,transparent),color-mix(in srgb,var(--ink) 3%,transparent))"></i>Distance map: darker is closer to the target</li></ul></div>
-<div><h4>How a run goes</h4><ol class="toc"><li><a>Explore until the centre is reached</a></li><li><a>Explore back to the start</a></li><li><a>Race the shortest path it has proven</a></li></ol></div></div>
-<div class="code"><header><span>The same logic in my firmware</span><b>C++</b></header><pre><code>{hl(FLOOD_SNIPPET, "cpp")}</code></pre><div class="note">On the robot this runs on an STM32H743 in well under a millisecond.</div></div>
-</aside></div></div></main>""" + foot(1, ("maze.js", "site.js")).replace("</body>", """<script>
-(function(){
-  const cv=document.getElementById('cv'),ctx=cv.getContext('2d');let sim=new Micromouse.Sim(Date.now()%1e9),running=false,acc=0,last=0;
-  const $=id=>document.getElementById(id);
-  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=cv.height=Math.round(r.width*d);render()};
-  const render=()=>{Micromouse.draw(ctx,sim,cv.width,{reveal:$('reveal').checked,numbers:$('nums').checked});
-    $('steps').textContent=sim.steps;$('run').textContent=sim.runPath?sim.runPath.length-1:'–';
-    $('phase').textContent={explore:'Exploring',return:'Returning home',run:'Speed run',done:'Done'}[sim.phase]};
-  const tick=t=>{if(running){acc+=(t-last)*$('speed').value/1000;while(acc>=1){acc--;if(!sim.step()){running=false;$('play').textContent='▶ Run';break}}render()}last=t;requestAnimationFrame(tick)};
-  $('play').onclick=()=>{if(sim.phase==='done')sim=new Micromouse.Sim(Date.now()%1e9);running=!running;$('play').textContent=running?'❚❚ Pause':'▶ Run'};
-  $('stepb').onclick=()=>{running=false;$('play').textContent='▶ Run';sim.step();render()};
-  $('newb').onclick=()=>{sim=new Micromouse.Sim(Date.now()%1e9);render()};
-  $('reveal').onchange=render;$('nums').onchange=render;addEventListener('resize',size);
-  document.querySelectorAll('.theme-btn').forEach(b=>b.addEventListener('click',()=>setTimeout(render,0)));
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(render);
-  size();requestAnimationFrame(tick);
-})();
-</script></body>""")
+# ---------------------------------------------------------------- 404
 
 def build_404():
     return head("Sheet not found · Gaspar Amiune", "This page does not exist.", None) + top(None) + f"""<main><div class="wrap"><section class="ph" style="min-height:56vh">
@@ -409,15 +343,14 @@ def main():
     open(os.path.join(ROOT, "index.html"), "w").write(build_index())
     for i, p in enumerate(PROJECTS):
         open(os.path.join(ROOT, "projects", p["slug"] + ".html"), "w").write(build_project(i))
-    open(os.path.join(ROOT, "play", "micromouse.html"), "w").write(build_play())
     open(os.path.join(ROOT, "404.html"), "w").write(build_404())
     base = "https://gasparamiune.github.io/"
-    urls = ["", "play/micromouse.html"] + [f"projects/{p['slug']}.html" for p in PROJECTS]
+    urls = [""] + [f"projects/{p['slug']}.html" for p in PROJECTS]
     open(os.path.join(ROOT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(ROOT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {base}sitemap.xml\n")
-    print(f"built index + {N} project pages + play page + 404")
+    print(f"built index + {N} project pages + 404")
 
 if __name__ == "__main__":
     main()
